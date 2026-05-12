@@ -24,32 +24,61 @@
 html { scroll-behavior:smooth; }
 body { font-family:'Jost',sans-serif; background:var(--offwhite); color:var(--text-dark); overflow-x:hidden; }
 
-/* Desktop layout */
+/* Layout */
 .scroll-stop, .wat-is, .founder, .voor-wie, .testimonials, .punch, .product, .follow, footer {
-  max-width: 600px;
+  max-width: 680px;
   margin-left: auto;
   margin-right: auto;
 }
 nav { max-width: 100%; }
 #hero { max-width: 100%; }
-#hero .hero-inner { max-width: 600px; margin: 0 auto; }
+#hero .hero-inner { max-width: 680px; margin: 0 auto; }
 
+/* Tablet & up */
 @media (min-width: 600px) {
   body { font-size: 17px; }
-  .hero-h1 { font-size: 72px !important; }
-  .scroll-stop-title { font-size: 42px !important; }
-  .voor-wie h2 { font-size: 58px !important; }
-  .punch h2 { font-size: 48px !important; }
-  .wat-is h2 { font-size: 52px !important; }
-  .founder h2 { font-size: 40px !important; }
+  .hero-h1 { font-size: clamp(52px, 8vw, 80px) !important; }
+  .scroll-stop-title { font-size: clamp(32px, 5vw, 46px) !important; }
+  .voor-wie h2 { font-size: clamp(40px, 6vw, 62px) !important; }
+  .punch h2 { font-size: clamp(32px, 5.5vw, 52px) !important; }
+  .wat-is h2 { font-size: clamp(38px, 6vw, 56px) !important; }
+  .founder h2 { font-size: clamp(30px, 4.5vw, 44px) !important; }
+  .product h2 { font-size: clamp(30px, 4.5vw, 44px) !important; }
   .body-text { font-size: 17px; }
   .scroll-stop-body { font-size: 16px; }
   .voor-wie-list li { font-size: 16px; }
   .t-quote { font-size: 19px; }
-  .product h2 { font-size: 40px !important; }
-  nav { padding: 14px 32px; }
+  nav { padding: 14px 40px; }
+  .nav-logo-text { font-size: 30px; }
+  .nav-magnolia { width: 30px; height: 30px; }
+  .nav-links a { font-size: 9px; padding: 5px 12px; }
+  .nav-cta { font-size: 8px; padding: 8px 14px; }
+}
+
+/* Desktop */
+@media (min-width: 900px) {
+  .scroll-stop, .wat-is, .founder, .voor-wie, .testimonials, .punch, .product, .follow, footer {
+    max-width: 760px;
+  }
+  #hero .hero-inner { max-width: 760px; }
+  nav { padding: 16px 48px; }
   .nav-logo-text { font-size: 32px; }
   .nav-magnolia { width: 32px; height: 32px; }
+}
+
+/* Small mobile */
+@media (max-width: 380px) {
+  .nav-links { display: none; }
+  .nav-logo-text { font-size: 24px; }
+  .nav-magnolia { width: 24px; height: 24px; }
+  .nav-cta { font-size: 7px; padding: 6px 9px; }
+  .hero-inner { padding: 40px 20px 80px; }
+  .scroll-stop, .testimonials, .founder, .wat-is { padding-left: 20px; padding-right: 20px; }
+  .voor-wie, .punch { padding-left: 20px; padding-right: 20px; }
+  .product-content { padding-left: 20px; padding-right: 20px; }
+  .follow { padding-left: 20px; padding-right: 20px; }
+  footer { padding-left: 20px; padding-right: 20px; }
+  .insta-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* NAV */
@@ -217,6 +246,13 @@ nav {
 footer { background:var(--burgundy); padding:32px 24px 20px; color:rgba(245,237,216,0.65); }
 .footer-grid { display:grid; grid-template-columns:1.4fr 0.8fr 0.8fr; gap:20px 28px; margin-bottom:24px; align-items:start; }
 @media (max-width:540px) { .footer-grid { grid-template-columns:1fr 1fr; } }
+@media (max-width:400px) {
+  .footer-grid { grid-template-columns:1fr; gap:16px; }
+  .footer-newsletter-row { flex-direction:column; align-items:flex-start; gap:8px; }
+  .nl-form { width:100%; min-width:unset; }
+  .footer-bottom { flex-direction:column; align-items:flex-start; gap:8px; }
+  .footer-bottom-right { flex-wrap:wrap; }
+}
 .footer-logo-row { display:flex; align-items:center; gap:7px; margin-bottom:5px; }
 .footer-magnolia { width:28px; height:28px; color:rgba(245,237,216,0.7); flex-shrink:0; }
 .footer-logo-text { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:600; font-style:normal; color:var(--creme); }
