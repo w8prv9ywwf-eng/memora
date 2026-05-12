@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memora — Your Story, Forever Remembered</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --burgundy: #7A0C0C;
+  --bordeaux: #3D0A0A;
+  --dark-red: #6B0F0F;
+  --hero-bg: #1C0A08;
+  --creme: #F5EDD8;
+  --offwhite: #FAF3E4;
+  --gold: #B8952A;
+  --gold-line: #9A7B20;
+  --white: #FFFFFF;
+  --text-dark: #2C0A0A;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Jost',sans-serif; background:var(--offwhite); color:var(--text-dark); overflow-x:hidden; }
+
+/* Desktop layout */
+.scroll-stop, .wat-is, .founder, .voor-wie, .testimonials, .punch, .product, .follow, footer {
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+nav { max-width: 100%; }
+#hero { max-width: 100%; }
+#hero .hero-inner { max-width: 600px; margin: 0 auto; }
+
+@media (min-width: 600px) {
+  body { font-size: 17px; }
+  .hero-h1 { font-size: 72px !important; }
+  .scroll-stop-title { font-size: 42px !important; }
+  .voor-wie h2 { font-size: 58px !important; }
+  .punch h2 { font-size: 48px !important; }
+  .wat-is h2 { font-size: 52px !important; }
+  .founder h2 { font-size: 40px !important; }
+  .body-text { font-size: 17px; }
+  .scroll-stop-body { font-size: 16px; }
+  .voor-wie-list li { font-size: 16px; }
+  .t-quote { font-size: 19px; }
+  .product h2 { font-size: 40px !important; }
+  nav { padding: 14px 32px; }
+  .nav-logo-text { font-size: 32px; }
+  .nav-magnolia { width: 32px; height: 32px; }
+}
+
+/* NAV */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  background:var(--offwhite); padding:10px 20px;
+  display:flex; align-items:center;
+  border-bottom:1px solid rgba(110,0,0,0.12);
+  box-shadow:0 1px 12px rgba(61,10,10,0.06);
+}
+.nav-logo-wrap { display:flex; align-items:center; gap:7px; text-decoration:none; flex-shrink:0; }
+.nav-magnolia { width:28px; height:28px; color:var(--burgundy); opacity:0.85; }
+.nav-logo-text { font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:600; font-style:normal; color:var(--burgundy); }
+.nav-spacer { flex:1; }
+.nav-links { display:flex; align-items:center; gap:2px; margin-right:10px; }
+.nav-links a { font-family:'Jost',sans-serif; font-size:8.5px; font-weight:500; letter-spacing:0.13em; text-transform:uppercase; color:rgba(61,10,10,0.5); text-decoration:none; padding:5px 8px; line-height:1.3; text-align:center; transition:color 0.2s; }
+.nav-links a:hover { color:var(--bordeaux); }
+.nav-cta { font-family:'Jost',sans-serif; font-size:7.5px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:rgba(61,10,10,0.55); text-decoration:none; border:1px solid rgba(110,0,0,0.25); padding:7px 11px; line-height:1.3; text-align:center; transition:all 0.2s; flex-shrink:0; }
+.nav-cta:hover { background:var(--burgundy); color:var(--offwhite); border-color:var(--burgundy); }
+
+/* HERO */
+#hero {
+  min-height:100vh; background:var(--hero-bg);
+  display:flex; flex-direction:column; padding-top:58px;
+  position:relative; overflow:hidden;
+}
+.hero-video {
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; object-position:center;
+  opacity:0.45;
+}
+.hero-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to bottom, rgba(28,10,8,0.5) 0%, rgba(28,10,8,0.3) 40%, rgba(28,10,8,0.75) 100%);
+}
+.hero-inner {
+  position:relative; z-index:1;
+  padding:52px 28px 100px;
+  display:flex; flex-direction:column; justify-content:center; flex:1;
+}
+.hero-h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(44px,12vw,72px); font-weight:400; line-height:1.06; color:var(--creme); }
+.hero-h1 em { font-style:italic; }
+.hero-h1 .plain { font-style:normal; font-weight:400; }
+.hero-sub { margin-top:28px; font-family:'Jost',sans-serif; font-size:14px; font-weight:300; line-height:1.75; color:rgba(245,237,216,0.6); }
+.hero-price-hint { margin-top:16px; font-family:'Jost',sans-serif; font-size:11px; font-weight:300; color:rgba(245,237,216,0.35); letter-spacing:0.08em; }
+.hero-cta { display:inline-block; margin-top:36px; font-family:'Jost',sans-serif; font-size:10px; font-weight:500; letter-spacing:0.2em; text-transform:uppercase; color:var(--creme); text-decoration:none; border-bottom:1px solid rgba(245,237,216,0.4); padding-bottom:3px; width:fit-content; }
+
+/* SCROLL STOP */
+.scroll-stop { background:var(--dark-red); padding:72px 28px 80px; text-align:center; }
+.scroll-stop-title { font-family:'Cormorant Garamond',serif; font-size:clamp(24px,6.5vw,40px); font-style:italic; font-weight:400; line-height:1.25; color:var(--creme); margin-bottom:40px; }
+.scroll-stop-body { font-family:'Jost',sans-serif; font-size:14px; font-weight:300; line-height:2.1; color:rgba(245,237,216,0.65); }
+.scroll-stop-body em { font-style:italic; }
+.scroll-stop-punch { margin-top:36px; font-family:'Cormorant Garamond',serif; font-size:clamp(18px,4.5vw,26px); font-style:italic; color:rgba(245,237,216,0.85); line-height:1.5; }
+
+/* MAGNOLIA DIVIDER */
+.magnolia-divider { display:flex; align-items:center; justify-content:center; gap:14px; margin-bottom:32px; }
+.magnolia-divider .line { width:38px; height:1px; background:var(--gold); opacity:0.5; }
+.magnolia-divider svg { width:28px; height:28px; color:var(--gold); opacity:0.75; flex-shrink:0; }
+
+/* SECTION LABEL */
+.section-label { display:flex; align-items:center; gap:12px; margin-bottom:18px; font-family:'Jost',sans-serif; font-size:10px; font-weight:500; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); }
+.section-label::before { content:''; display:block; width:26px; height:1px; background:var(--gold); }
+
+/* WAT IS MEMORA */
+.wat-is { background:var(--creme); padding:72px 28px 0; position:relative; overflow:hidden; }
+.wat-is-lotus {
+  position:absolute; right:-40px; bottom:-20px;
+  width:280px; height:280px;
+  opacity:0.06; pointer-events:none;
+  color:var(--bordeaux);
+}
+.wat-is h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(32px,9vw,56px); font-weight:600; color:var(--bordeaux); margin-bottom:22px; line-height:1.0; }
+.body-text { font-family:'Jost',sans-serif; font-size:15px; font-weight:300; line-height:1.85; color:rgba(45,12,12,0.72); margin-bottom:16px; }
+.italic-red { font-family:'Jost',sans-serif; font-size:15px; font-style:italic; font-weight:300; color:var(--dark-red); line-height:1.7; margin-bottom:4px; }
+.quote-block { margin:24px 0; padding:18px 20px; border-left:2px solid var(--gold); }
+.quote-block p { font-family:'Cormorant Garamond',serif; font-size:16px; font-style:italic; line-height:1.7; color:rgba(45,12,12,0.55); }
+.sub-italic { font-family:'Cormorant Garamond',serif; font-size:17px; font-style:italic; color:var(--dark-red); line-height:1.8; margin-bottom:2px; }
+.wat-is-photo { width:100%; display:block; margin-top:40px; position:relative; z-index:1; }
+.wat-is-photo img { width:100%; display:block; }
+
+/* FOUNDER */
+.founder { background:var(--creme); padding:72px 28px; }
+.founder h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(28px,7vw,44px); font-weight:600; color:var(--dark-red); margin-bottom:24px; line-height:1.1; }
+.founder-photo-wrap { position:relative; margin-top:36px; display:block; width:100%; }
+.founder-photo-wrap img { width:100%; display:block; object-fit:cover; }
+.founder-credit { position:absolute; bottom:0; right:0; background:var(--burgundy); padding:9px 14px; font-family:'Cormorant Garamond',serif; font-size:12px; font-style:italic; color:rgba(245,237,216,0.9); }
+.founder-link { display:inline-flex; align-items:center; gap:8px; margin-top:24px; font-family:'Jost',sans-serif; font-size:10px; font-weight:500; letter-spacing:0.17em; text-transform:uppercase; color:var(--bordeaux); text-decoration:none; padding-bottom:3px; width:fit-content; border-bottom:1px solid var(--gold); }
+.founder-link::before { content:'→'; }
+
+/* VOOR WIE */
+.voor-wie { background:var(--dark-red); padding:80px 28px; text-align:center; position:relative; overflow:hidden; }
+.voor-wie::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 80% 50% at 50% 100%, rgba(40,5,5,0.5) 0%, transparent 70%); }
+.voor-wie-lotus {
+  position:absolute; left:-60px; top:50%; transform:translateY(-50%);
+  width:300px; height:300px;
+  opacity:0.05; pointer-events:none;
+  color:var(--creme);
+}
+.voor-wie-inner { position:relative; z-index:1; }
+.voor-wie h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(34px,9vw,58px); font-style:italic; font-weight:400; line-height:1.05; color:var(--creme); margin-bottom:36px; }
+.voor-wie-list { list-style:none; max-width:480px; margin:0 auto; }
+.voor-wie-list li { font-family:'Jost',sans-serif; font-size:14px; font-weight:300; line-height:1.6; color:rgba(245,237,216,0.72); padding:15px 0; }
+.voor-wie-list li em { font-style:italic; color:var(--creme); }
+.voor-wie-cta { margin-top:36px; font-family:'Cormorant Garamond',serif; font-size:clamp(20px,5vw,28px); font-style:italic; color:var(--creme); }
+
+/* TESTIMONIALS */
+.testimonials { background:var(--offwhite); padding:56px 28px 48px; }
+.testimonials h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(26px,6vw,40px); font-weight:600; color:var(--dark-red); margin-bottom:24px; }
+.t-card { background:var(--white); padding:20px; margin-bottom:12px; border:1px solid rgba(184,149,42,0.12); border-radius:2px; }
+.stars { display:flex; gap:2px; margin-bottom:10px; }
+.star { color:var(--gold); font-size:14px; }
+.t-quote { font-family:'Cormorant Garamond',serif; font-size:16px; font-style:italic; line-height:1.6; color:var(--bordeaux); margin-bottom:14px; }
+.t-name { font-family:'Jost',sans-serif; font-size:12px; font-weight:600; color:var(--dark-red); margin-bottom:1px; }
+.t-role { font-family:'Jost',sans-serif; font-size:11px; font-weight:300; color:rgba(61,10,10,0.45); }
+.t-note { margin-top:16px; font-family:'Jost',sans-serif; font-size:11px; font-style:italic; color:rgba(61,10,10,0.3); text-align:center; }
+
+/* PUNCH */
+.punch { background:var(--dark-red); padding:80px 28px; text-align:center; position:relative; overflow:hidden; }
+.punch::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 70% 50% at 50% 50%, rgba(40,5,5,0.5) 0%, transparent 70%); }
+.punch-lotus {
+  position:absolute; right:-40px; bottom:-40px;
+  width:260px; height:260px;
+  opacity:0.07; pointer-events:none;
+  color:var(--creme);
+}
+.punch-inner { position:relative; z-index:1; }
+.punch h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(26px,8vw,48px); font-style:italic; font-weight:400; line-height:1.2; color:var(--creme); margin-bottom:24px; }
+.punch-body { font-family:'Jost',sans-serif; font-size:15px; font-weight:300; line-height:1.75; color:rgba(245,237,216,0.65); margin-bottom:20px; }
+.punch-question { font-family:'Cormorant Garamond',serif; font-size:clamp(17px,4.5vw,24px); font-style:italic; color:rgba(245,237,216,0.82); }
+
+/* PRODUCT */
+.product { background:var(--offwhite); padding:0 0 72px; }
+.product-img img { width:100%; display:block; }
+.product-content { padding:44px 28px 0; }
+.product-badge { display:inline-block; border:1px solid var(--gold); padding:6px 14px; margin-bottom:20px; font-family:'Jost',sans-serif; font-size:9px; font-weight:500; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); }
+.product h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(28px,7vw,44px); font-weight:600; color:var(--dark-red); margin-bottom:8px; }
+.product-tagline { font-family:'Jost',sans-serif; font-size:14px; font-style:italic; font-weight:300; color:rgba(61,10,10,0.55); line-height:1.7; margin-bottom:32px; }
+.product-features { list-style:none; margin-bottom:32px; }
+.product-features li { display:flex; align-items:flex-start; gap:12px; font-family:'Jost',sans-serif; font-size:14px; font-weight:300; line-height:1.6; color:rgba(45,12,12,0.72); padding:11px 0; border-bottom:1px solid rgba(184,149,42,0.18); }
+.product-features li::before { content:'—'; color:var(--gold); flex-shrink:0; margin-top:1px; }
+.product-price { font-family:'Cormorant Garamond',serif; font-size:52px; font-weight:400; color:var(--dark-red); margin-bottom:4px; }
+.product-price-note { font-family:'Jost',sans-serif; font-size:12px; font-style:italic; font-weight:300; color:rgba(61,10,10,0.45); margin-bottom:4px; }
+.product-shipping-badge { display:inline-block; background:rgba(184,149,42,0.1); border:1px solid rgba(184,149,42,0.3); padding:4px 12px; margin-bottom:16px; font-family:'Jost',sans-serif; font-size:10px; font-weight:500; letter-spacing:0.1em; color:var(--gold-line); }
+.product-urgency { font-family:'Jost',sans-serif; font-size:13px; font-style:italic; font-weight:300; color:rgba(61,10,10,0.55); line-height:1.7; margin-bottom:8px; }
+.product-urgency-2 { font-family:'Cormorant Garamond',serif; font-size:16px; font-style:italic; color:var(--dark-red); line-height:1.6; margin-bottom:24px; }
+.product-cta-btn { display:block; width:100%; max-width:320px; padding:17px; background:var(--dark-red); color:var(--creme); font-family:'Jost',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.2em; text-transform:uppercase; text-align:center; text-decoration:none; border:none; cursor:pointer; transition:background 0.2s; }
+.product-cta-btn:hover { background:var(--burgundy); }
+.trust-badges { display:flex; flex-direction:column; gap:8px; margin-top:16px; margin-bottom:20px; }
+.trust-badge { display:flex; align-items:center; gap:10px; font-family:'Jost',sans-serif; font-size:12px; font-weight:300; color:rgba(45,12,12,0.55); }
+.trust-badge svg { width:14px; height:14px; color:var(--gold); flex-shrink:0; }
+.product-divider { height:1px; background:rgba(184,149,42,0.2); margin:20px 0; }
+.product-gift { font-family:'Jost',sans-serif; font-size:14px; font-weight:300; color:rgba(45,12,12,0.62); line-height:1.7; }
+.product-gift em { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:15px; color:var(--dark-red); }
+
+/* FOLLOW */
+.follow { background:var(--offwhite); padding:28px 28px 48px; text-align:center; }
+.follow h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(26px,7vw,44px); font-style:italic; font-weight:400; color:var(--dark-red); margin-bottom:10px; }
+.follow-handle { font-family:'Jost',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.2em; text-transform:uppercase; color:rgba(61,10,10,0.38); text-decoration:none; display:block; margin-bottom:24px; }
+.insta-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+.insta-grid a { display:block; overflow:hidden; aspect-ratio:1; border:1px solid rgba(184,149,42,0.2); }
+.insta-grid img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.3s; }
+.insta-grid a:hover img { transform:scale(1.04); }
+
+/* FOOTER */
+footer { background:var(--burgundy); padding:32px 24px 20px; color:rgba(245,237,216,0.65); }
+.footer-grid { display:grid; grid-template-columns:1.4fr 0.8fr 0.8fr; gap:20px 28px; margin-bottom:24px; align-items:start; }
+@media (max-width:540px) { .footer-grid { grid-template-columns:1fr 1fr; } }
+.footer-logo-row { display:flex; align-items:center; gap:7px; margin-bottom:5px; }
+.footer-magnolia { width:28px; height:28px; color:rgba(245,237,216,0.7); flex-shrink:0; }
+.footer-logo-text { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:600; font-style:normal; color:var(--creme); }
+.footer-tagline { font-family:'Cormorant Garamond',serif; font-size:11px; font-style:italic; color:rgba(245,237,216,0.32); margin-bottom:12px; }
+.footer-social { display:flex; gap:8px; }
+.footer-social a { display:flex; align-items:center; justify-content:center; width:28px; height:28px; border:1px solid rgba(245,237,216,0.2); border-radius:50%; color:rgba(245,237,216,0.5); text-decoration:none; transition:all 0.2s; }
+.footer-social a:hover { border-color:rgba(245,237,216,0.6); color:var(--creme); }
+.footer-social svg { width:12px; height:12px; }
+.footer-nav-col h4 { font-family:'Jost',sans-serif; font-size:9px; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:rgba(245,237,216,0.65); margin-bottom:10px; }
+.footer-nav-col ul { list-style:none; }
+.footer-nav-col ul li { margin-bottom:7px; }
+.footer-nav-col ul li a { font-family:'Jost',sans-serif; font-size:11px; font-weight:300; color:rgba(245,237,216,0.42); text-decoration:none; transition:color 0.2s; }
+.footer-nav-col ul li a:hover { color:var(--creme); }
+.footer-newsletter-row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding-top:18px; margin-bottom:18px; border-top:1px solid rgba(245,237,216,0.1); }
+.footer-nl-label { font-family:'Cormorant Garamond',serif; font-size:17px; font-style:italic; color:var(--creme); white-space:nowrap; }
+.footer-nl-sub { font-family:'Cormorant Garamond',serif; font-size:12px; font-style:italic; color:rgba(245,237,216,0.38); flex:1; min-width:100px; }
+.nl-form { display:flex; flex:2; min-width:180px; }
+.nl-form input { flex:1; padding:9px 12px; background:rgba(245,237,216,0.08); border:1px solid rgba(245,237,216,0.18); border-right:none; color:var(--creme); font-family:'Jost',sans-serif; font-size:12px; font-weight:300; outline:none; }
+.nl-form input::placeholder { color:rgba(245,237,216,0.28); }
+.nl-form button { padding:9px 13px; background:var(--gold); border:1px solid var(--gold); color:var(--bordeaux); font-family:'Jost',sans-serif; font-size:9px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; cursor:pointer; transition:background 0.2s; white-space:nowrap; }
+.nl-form button:hover { background:var(--creme); }
+.footer-divider { height:1px; background:rgba(245,237,216,0.1); margin-bottom:12px; }
+.footer-bottom { display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; align-items:center; }
+.footer-bottom-left { font-family:'Jost',sans-serif; font-size:9.5px; color:rgba(245,237,216,0.28); display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.footer-bottom-left span { color:rgba(245,237,216,0.15); }
+.footer-bottom-right { display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
+.footer-bottom-right a { font-family:'Jost',sans-serif; font-size:9.5px; color:rgba(245,237,216,0.28); text-decoration:none; transition:color 0.2s; }
+.footer-bottom-right a:hover { color:rgba(245,237,216,0.7); }
+.footer-bottom-right span { color:rgba(245,237,216,0.15); font-size:9.5px; }
+
+/* FLOATING CTA */
+.floating-cta { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); z-index:999; background:var(--dark-red); color:var(--creme); font-family:'Jost',sans-serif; font-size:11px; font-weight:500; letter-spacing:0.2em; text-transform:uppercase; padding:14px 28px; text-decoration:none; box-shadow:0 4px 24px rgba(40,5,5,0.35); transition:all 0.3s; white-space:nowrap; opacity:0; pointer-events:none; }
+.floating-cta.visible { opacity:1; pointer-events:auto; }
+.floating-cta:hover { background:var(--burgundy); transform:translateX(-50%) translateY(-2px); }
+
+/* REVEAL */
+.reveal { opacity:0; transform:translateY(28px); transition:opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<a href="#product" class="floating-cta" id="floating-cta">Start jouw Memora</a>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo-wrap">
+    <svg class="nav-magnolia" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 8 C20 8 17 14 17 19 C17 23 18.5 25.5 20 26 C21.5 25.5 23 23 23 19 C23 14 20 8 20 8Z" stroke="currentColor" stroke-width="0.9"/>
+      <path d="M20 26 C20 26 13 22 11 17 C9.5 13 11 9.5 14 9 C16 8.7 18 10.5 19 13" stroke="currentColor" stroke-width="0.9"/>
+      <path d="M20 26 C20 26 27 22 29 17 C30.5 13 29 9.5 26 9 C24 8.7 22 10.5 21 13" stroke="currentColor" stroke-width="0.9"/>
+      <path d="M20 26 C20 26 12 26 9 22 C7 19 8 15.5 10.5 15 C12.5 14.6 15 16 16.5 19" stroke="currentColor" stroke-width="0.9"/>
+      <path d="M20 26 C20 26 28 26 31 22 C33 19 32 15.5 29.5 15 C27.5 14.6 25 16 23.5 19" stroke="currentColor" stroke-width="0.9"/>
+      <path d="M20 26 C20 26 14 31 11 29 C8.5 27.5 9 24 11 22.5 C12.5 21.5 15 22 17 24" stroke="currentColor" stroke-width="0.9"/>
+      <path d="M20 26 C20 26 26 31 29 29 C31.5 27.5 31 24 29 22.5 C27.5 21.5 25 22 23 24" stroke="currentColor" stroke-width="0.9"/>
+      <path d="M20 26 L20 33" stroke="currentColor" stroke-width="0.9"/>
+      <path d="M20 30 C20 30 16 29 14 31" stroke="currentColor" stroke-width="0.8"/>
+      <path d="M20 30 C20 30 24 29 26 31" stroke="currentColor" stroke-width="0.8"/>
+    </svg>
+    <span class="nav-logo-text">memora</span>
+  </a>
+  <div class="nav-spacer"></div>
+  <div class="nav-links">
+    <a href="#">Where it<br>all began</a>
+    <a href="#">The<br>journal</a>
+  </div>
+  <a href="#product" class="nav-cta">Begin jouw<br>verhaal</a>
+</nav>
+
+<!-- HERO MET VIDEO -->
+<section id="hero">
+  <video class="hero-video" autoplay muted loop playsinline>
+
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-inner">
+    <h1 class="hero-h1">
+      <em>You are still writing<br>your story.</em><br>
+      <span class="plain">But one day, someone<br>will read it without<br>you.</span>
+    </h1>
+    <p class="hero-sub">Begin vandaag. Voor jezelf. Voor de mensen die je liefhebt.</p>
+    <p class="hero-price-hint">Premium guided journal · €49 · Gratis verzending in België</p>
+    <a href="#scroll-stop" class="hero-cta">Ontdek Memora</a>
+  </div>
+</section>
+
+<!-- SCROLL STOP -->
+<section class="scroll-stop" id="scroll-stop">
+  <div class="reveal">
+    <p class="scroll-stop-title">There are stories you keep for later.</p>
+    <div class="scroll-stop-body">
+      Gesprekken waarvan je denkt dat er nog tijd genoeg is.<br>
+      Verhalen die je <em>later wel eens</em> zal vertellen.<br>
+      Dingen die je nog wil zeggen.
+    </div>
+    <p class="scroll-stop-punch">Tot je beseft dat later geen garantie is.</p>
+  </div>
+</section>
+
+<!-- WAT IS MEMORA -->
+<section class="wat-is">
+  <svg class="wat-is-lotus" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 20 C50 20 42 35 42 47 C42 57 46 63 50 65 C54 63 58 57 58 47 C58 35 50 20 50 20Z" stroke="currentColor" stroke-width="0.8"/>
+    <path d="M50 65 C50 65 32 55 27 42 C23 32 27 23 35 22 C40 21.5 45 26 47 33" stroke="currentColor" stroke-width="0.8"/>
+    <path d="M50 65 C50 65 68 55 73 42 C77 32 73 23 65 22 C60 21.5 55 26 53 33" stroke="currentColor" stroke-width="0.8"/>
+    <path d="M50 65 C50 65 30 65 22 55 C17 47 20 38 27 37 C31 36.5 36 40 39 47" stroke="currentColor" stroke-width="0.8"/>
+    <path d="M50 65 C50 65 70 65 78 55 C83 47 80 38 73 37 C69 36.5 64 40 61 47" stroke="currentColor" stroke-width="0.8"/>
+    <path d="M50 65 C50 65 35 77 28 72 C23 68 25 61 30 59 C33 58 37 60 41 65" stroke="currentColor" stroke-width="0.8"/>
+    <path d="M50 65 C50 65 65 77 72 72 C77 68 75 61 70 59 C67 58 63 60 59 65" stroke="currentColor" stroke-width="0.8"/>
+    <path d="M50 65 L50 82" stroke="currentColor" stroke-width="0.8"/>
+    <path d="M50 75 C50 75 44 73 40 77" stroke="currentColor" stroke-width="0.7"/>
+    <path d="M50 75 C50 75 56 73 60 77" stroke="currentColor" stroke-width="0.7"/>
+  </svg>
+  <div class="reveal" style="position:relative;z-index:1;">
+    <div class="section-label">Memora</div>
+    <h2>Not a diary.</h2>
+    <p class="body-text">Memora is geen leeg notitieboek. Het is een guided journal die je meeneemt door je leven — van je vroegste herinnering tot wie je vandaag bent.</p>
+    <p class="italic-red">Je hoeft geen schrijver te zijn.</p>
+    <p class="italic-red">Je moet alleen beginnen.</p>
+    <div class="quote-block">
+      <p>Memora ontstond vanuit een persoonlijk moment dat alles veranderde. En het heeft ons geleerd dat wachten geen optie is.</p>
+    </div>
+    <p class="sub-italic">Ontstaan uit een echt verhaal.</p>
+    <p class="sub-italic">Gemaakt om te blijven.</p>
+    <p class="sub-italic">Om door te geven.</p>
+  </div>
+  <div class="wat-is-photo reveal">
+    <div style="width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,#F5EDD8,#C8B89A);display:flex;align-items:center;justify-content:center;font-family:Jost,sans-serif;font-size:11px;letter-spacing:0.15em;color:rgba(61,10,10,0.4);text-transform:uppercase;">Foto volgt</div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="founder">
+  <div class="reveal">
+    <div class="section-label">Where it all began</div>
+    <h2>Het verhaal<br>achter Memora.</h2>
+    <p class="body-text">Drie jaar geleden werd mijn papa ongeneeslijk ziek verklaard. Hij begon zijn levensverhaal te schrijven — voor ons, voor later, voor de dingen die hij misschien nooit hardop had gezegd.</p>
+    <p class="body-text">Wonder boven wonder leeft hij vandaag nog. Maar zijn woorden dragen we voor altijd mee. <strong>Van generatie op generatie.</strong></p>
+    <p class="sub-italic" style="color:var(--dark-red);">Dat gevoel. Dat is Memora.</p>
+    <a href="#" class="founder-link">Lees het volledige verhaal</a>
+    <div class="founder-photo-wrap">
+      <div style="width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,#F5EDD8,#C8B89A);display:flex;align-items:center;justify-content:center;font-family:Jost,sans-serif;font-size:11px;letter-spacing:0.15em;color:rgba(61,10,10,0.4);text-transform:uppercase;">Foto volgt</div>
+      <span class="founder-credit">— Magnolia, founder</span>
+    </div>
+  </div>
+</section>
+
+<!-- VOOR WIE -->
+<section class="voor-wie">
+  <svg class="voor-wie-lotus" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 20 C50 20 42 35 42 47 C42 57 46 63 50 65 C54 63 58 57 58 47 C58 35 50 20 50 20Z" stroke="currentColor" stroke-width="0.8"/>
+    <path d="M50 65 C50 65 32 55 27 42 C23 32 27 23 35 22 C40 21.5 45 26 47 33" stroke="currentColor" stroke-width="0.8"/>
+    <path d="M50 65 C50 65 68 55 73 42 C77 32 73 23 65 22 C60 21.5 55 26 53 33" stroke="currentColor" stroke-width="0.8"/>
+    <path d="M50 65 C50 65 30 65 22 55 C17 47 20 38 27 37 C31 36.5 36 40 39 47" stroke="currentColor" stroke-width="0.8"/>
+    <path d="M50 65 C50 65 70 65 78 55 C83 47 80 38 73 37 C69 36.5 64 40 61 47" stroke="currentColor" stroke-width="0.8"/>
+    <path d="M50 65 L50 82" stroke="currentColor" stroke-width="0.8"/>
+  </svg>
+  <div class="voor-wie-inner reveal">
+    <h2>This is for you.</h2>
+    <ul class="voor-wie-list">
+      <li><em>Als je ooit dacht "dat schrijf ik later wel eens op."</em></li>
+      <li>Als je bang bent dat herinneringen vervagen.</li>
+      <li>Als je wil dat de mensen die je liefhebt je écht leren kennen.</li>
+      <li>Als je voelt dat er nog dingen onuitgesproken zijn.</li>
+      <li><em>Als je wil dat je kind later weet wie jij écht was.</em></li>
+    </ul>
+    <p class="voor-wie-cta">Niet later. Nu.</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="reveal">
+    <div class="section-label">Real stories</div>
+    <h2>Wat mensen zeggen.</h2>
+  </div>
+  <div class="t-card reveal">
+    <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+    <p class="t-quote">"Ik wou dat mijn kinderen later weten wie ik écht was. Niet alleen mama. Maar de vrouw daarvoor."</p>
+    <p class="t-name">Laura</p><p class="t-role">Mama van 3</p>
+  </div>
+  <div class="t-card reveal">
+    <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+    <p class="t-quote">"Ik had dit mijn papa ooit willen geven. Nu schrijf ik het zelf, voor mijn eigen kinderen."</p>
+    <p class="t-name">Marie</p><p class="t-role">Dochter & mama</p>
+  </div>
+  <p class="t-note reveal">* Échte testimonials volgen — Memora wordt aan 5 mensen gegeven voor eerlijke quotes.</p>
+</section>
+
+<!-- PUNCH -->
+<section class="punch">
+  <svg class="punch-lotus" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 20 C50 20 42 35 42 47 C42 57 46 63 50 65 C54 63 58 57 58 47 C58 35 50 20 50 20Z" stroke="currentColor" stroke-width="0.8"/>
+    <path d="M50 65 C50 65 32 55 27 42 C23 32 27 23 35 22 C40 21.5 45 26 47 33" stroke="currentColor" stroke-width="0.8"/>
+    <path d="M50 65 C50 65 68 55 73 42 C77 32 73 23 65 22 C60 21.5 55 26 53 33" stroke="currentColor" stroke-width="0.8"/>
+    <path d="M50 65 C50 65 30 65 22 55 C17 47 20 38 27 37 C31 36.5 36 40 39 47" stroke="currentColor" stroke-width="0.8"/>
+    <path d="M50 65 C50 65 70 65 78 55 C83 47 80 38 73 37 C69 36.5 64 40 61 47" stroke="currentColor" stroke-width="0.8"/>
+    <path d="M50 65 L50 82" stroke="currentColor" stroke-width="0.8"/>
+  </svg>
+  <div class="punch-inner reveal">
+    <h2>One day, someone will read your book.</h2>
+    <div class="magnolia-divider">
+      <div class="line"></div>
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 8 C20 8 17 14 17 19 C17 23 18.5 25.5 20 26 C21.5 25.5 23 23 23 19 C23 14 20 8 20 8Z" stroke="currentColor" stroke-width="0.9"/>
+        <path d="M20 26 C20 26 13 22 11 17 C9.5 13 11 9.5 14 9 C16 8.7 18 10.5 19 13" stroke="currentColor" stroke-width="0.9"/>
+        <path d="M20 26 C20 26 27 22 29 17 C30.5 13 29 9.5 26 9 C24 8.7 22 10.5 21 13" stroke="currentColor" stroke-width="0.9"/>
+        <path d="M20 26 C20 26 12 26 9 22 C7 19 8 15.5 10.5 15 C12.5 14.6 15 16 16.5 19" stroke="currentColor" stroke-width="0.9"/>
+        <path d="M20 26 C20 26 28 26 31 22 C33 19 32 15.5 29.5 15 C27.5 14.6 25 16 23.5 19" stroke="currentColor" stroke-width="0.9"/>
+        <path d="M20 26 C20 26 14 31 11 29 C8.5 27.5 9 24 11 22.5 C12.5 21.5 15 22 17 24" stroke="currentColor" stroke-width="0.9"/>
+        <path d="M20 26 C20 26 26 31 29 29 C31.5 27.5 31 24 29 22.5 C27.5 21.5 25 22 23 24" stroke="currentColor" stroke-width="0.9"/>
+        <path d="M20 26 L20 33" stroke="currentColor" stroke-width="0.9"/>
+        <path d="M20 30 C20 30 16 29 14 31" stroke="currentColor" stroke-width="0.8"/>
+        <path d="M20 30 C20 30 24 29 26 31" stroke="currentColor" stroke-width="0.8"/>
+      </svg>
+      <div class="line"></div>
+    </div>
+    <p class="punch-body">En alles wat je nooit hardop hebt gezegd — zij zullen het voelen.</p>
+    <p class="punch-question">Wat wil jij dat ze vinden?</p>
+  </div>
+</section>
+
+<!-- PRODUCT -->
+<section class="product" id="product">
+  <div class="product-img reveal">
+    <div style="width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,#F5EDD8,#C8B89A);display:flex;align-items:center;justify-content:center;font-family:Jost,sans-serif;font-size:11px;letter-spacing:0.15em;color:rgba(61,10,10,0.4);text-transform:uppercase;">Foto volgt</div>
+  </div>
+  <div class="product-content reveal">
+    <div class="section-label">The journal</div>
+    <div class="product-badge">Eerste editie — gelimiteerd beschikbaar</div>
+    <h2>Memora Journal</h2>
+    <p class="product-tagline">Een boek dat je vandaag schrijft.<br>Een verhaal dat ooit blijft.</p>
+    <ul class="product-features">
+      <li>Premium hardcover guided journal</li>
+      <li>10 hoofdstukken — van je vroegste herinnering tot wat je wil achterlaten</li>
+      <li>Begeleide vragen die je stap voor stap meenemen</li>
+      <li>Gemaakt om door te geven</li>
+    </ul>
+    <p class="product-price">€49</p>
+    <p class="product-price-note">Inclusief BTW</p>
+    <span class="product-shipping-badge">✓ Gratis verzending in België</span>
+    <p class="product-urgency">De meeste mensen schrijven hun verhaal pas als het te laat voelt.<br>Memora helpt je starten terwijl er nog tijd is.</p>
+    <p class="product-urgency-2">Wacht niet op het perfecte moment. Later is geen garantie.</p>
+    <a href="#" class="product-cta-btn">Start jouw Memora</a>
+    <div class="trust-badges">
+      <div class="trust-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Veilig betalen
+      </div>
+      <div class="trust-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Gratis retour binnen 14 dagen
+      </div>
+      <div class="trust-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        Verzonden binnen 2-3 werkdagen
+      </div>
+    </div>
+    <div class="product-divider"></div>
+    <p class="product-gift">Op zoek naar een bijzonder cadeau?</p>
+    <p class="product-gift"><em>Memora is er voor jou — en voor de mensen van wie je houdt.</em></p>
+  </div>
+</section>
+
+<!-- FOLLOW -->
+<section class="follow">
+  <div class="reveal">
+    <h2>Follow our journey.</h2>
+    <a href="https://instagram.com/memorajournal" target="_blank" class="follow-handle">@memorajournal</a>
+    <div class="insta-grid">
+      <a href="https://instagram.com/memorajournal" target="_blank"><div style="width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,#F5EDD8,#C8B89A);display:flex;align-items:center;justify-content:center;font-family:Jost,sans-serif;font-size:11px;letter-spacing:0.15em;color:rgba(61,10,10,0.4);text-transform:uppercase;">Foto volgt</div></a>
+      <a href="https://instagram.com/memorajournal" target="_blank"><div style="width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,#F5EDD8,#C8B89A);display:flex;align-items:center;justify-content:center;font-family:Jost,sans-serif;font-size:11px;letter-spacing:0.15em;color:rgba(61,10,10,0.4);text-transform:uppercase;">Foto volgt</div></a>
+      <a href="https://instagram.com/memorajournal" target="_blank"><div style="width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,#F5EDD8,#C8B89A);display:flex;align-items:center;justify-content:center;font-family:Jost,sans-serif;font-size:11px;letter-spacing:0.15em;color:rgba(61,10,10,0.4);text-transform:uppercase;">Foto volgt</div></a>
+      <a href="https://instagram.com/memorajournal" target="_blank"><div style="width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,#F5EDD8,#C8B89A);display:flex;align-items:center;justify-content:center;font-family:Jost,sans-serif;font-size:11px;letter-spacing:0.15em;color:rgba(61,10,10,0.4);text-transform:uppercase;">Foto volgt</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo-row">
+        <svg class="footer-magnolia" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 8 C20 8 17 14 17 19 C17 23 18.5 25.5 20 26 C21.5 25.5 23 23 23 19 C23 14 20 8 20 8Z" stroke="currentColor" stroke-width="0.9"/>
+          <path d="M20 26 C20 26 13 22 11 17 C9.5 13 11 9.5 14 9 C16 8.7 18 10.5 19 13" stroke="currentColor" stroke-width="0.9"/>
+          <path d="M20 26 C20 26 27 22 29 17 C30.5 13 29 9.5 26 9 C24 8.7 22 10.5 21 13" stroke="currentColor" stroke-width="0.9"/>
+          <path d="M20 26 C20 26 12 26 9 22 C7 19 8 15.5 10.5 15 C12.5 14.6 15 16 16.5 19" stroke="currentColor" stroke-width="0.9"/>
+          <path d="M20 26 C20 26 28 26 31 22 C33 19 32 15.5 29.5 15 C27.5 14.6 25 16 23.5 19" stroke="currentColor" stroke-width="0.9"/>
+          <path d="M20 26 C20 26 14 31 11 29 C8.5 27.5 9 24 11 22.5 C12.5 21.5 15 22 17 24" stroke="currentColor" stroke-width="0.9"/>
+          <path d="M20 26 C20 26 26 31 29 29 C31.5 27.5 31 24 29 22.5 C27.5 21.5 25 22 23 24" stroke="currentColor" stroke-width="0.9"/>
+          <path d="M20 26 L20 33" stroke="currentColor" stroke-width="0.9"/>
+          <path d="M20 30 C20 30 16 29 14 31" stroke="currentColor" stroke-width="0.8"/>
+          <path d="M20 30 C20 30 24 29 26 31" stroke="currentColor" stroke-width="0.8"/>
+        </svg>
+        <span class="footer-logo-text">memora</span>
+      </div>
+      <p class="footer-tagline">Your Story, Forever Remembered</p>
+      <div class="footer-social">
+        <a href="https://instagram.com/memorajournal" target="_blank" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="#" target="_blank" title="Facebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="#" target="_blank" title="TikTok">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+        </a>
+        <a href="#" target="_blank" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7M7 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-nav-col">
+      <h4>Contact</h4>
+      <ul><li><a href="mailto:hello@memorajournal.com">hello@memorajournal.com</a></li></ul>
+    </div>
+    <div class="footer-nav-col">
+      <h4>FAQ</h4>
+      <ul>
+        <li><a href="#">Klantenservice</a></li>
+        <li><a href="#">Verzending & levering</a></li>
+        <li><a href="#">Retourneren & ruilen</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-newsletter-row">
+    <p class="footer-nl-label">Wanna be friends?</p>
+    <p class="footer-nl-sub">Verhalen die blijven. Rechtstreeks in je inbox.</p>
+    <div class="nl-form">
+      <input type="email" placeholder="jouw@email.com">
+      <button>Inschrijven</button>
+    </div>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-left">
+      <span>© 2026 Memora</span><span>|</span><span>Made by Hummingbirds</span>
+    </div>
+    <div class="footer-bottom-right">
+      <a href="#">Algemene voorwaarden</a><span>|</span>
+      <a href="#">Privacybeleid & Cookiebeleid</a><span>|</span>
+      <a href="#">Herroepingsrecht</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 40);
+    const hero = document.getElementById('hero');
+    const product = document.getElementById('product');
+    const floatingCta = document.getElementById('floating-cta');
+    const productBottom = product.getBoundingClientRect().bottom;
+    floatingCta.classList.toggle('visible', window.scrollY > hero.offsetHeight / 2 && productBottom > 0);
+  });
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  document.querySelector('.hero-cta').addEventListener('click', e => {
+    e.preventDefault();
+    document.getElementById('scroll-stop').scrollIntoView({ behavior:'smooth' });
+  });
+</script>
+</body>
+</html>
